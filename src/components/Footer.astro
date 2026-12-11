@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import { CATEGORIES, SPECIAL_SECTIONS, TRUST_PAGES, SITE } from '../site';
+const topics = Object.entries(CATEGORIES).map(([slug, label]) => ({ href: `/shreni/${slug}/`, label }));
+---
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="about">
+      <Logo size="small" inverse />
+      <p>किसी पार्टी, सरकार या कंपनी के नहीं। पाठकों के पैसे से चलने वाली स्वतंत्र पत्रकारिता।</p>
+      <a href="/apni-report/" class="btn btn-primary">अपनी रिपोर्ट भेजें</a>
+    </div>
+    <nav aria-label="खास हिस्से">
+      <h2>खास</h2>
+      <ul>{SPECIAL_SECTIONS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="विषय">
+      <h2>विषय</h2>
+      <ul>{topics.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="भरोसा">
+      <h2>भरोसा</h2>
+      <ul>{TRUST_PAGES.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="हमसे जुड़ें">
+      <h2>जुड़ें</h2>
+      <ul>
+        <li><a href="/sadasyata/">सदस्यता</a></li>
+        <li><a href="/mirror/">मिरर सूची</a></li>
+        <li><a href="/rss.xml">RSS फ़ीड</a></li>
+        <li><a href="/hum-kin-par-bane-hain/">हम किन पर बने हैं</a></li>
+        <li><a href={SITE.repo}>सोर्स कोड</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container legal">
+    <p>लेख <a href="https://creativecommons.org/licenses/by/4.0/deed.hi">CC BY 4.0</a> के तहत: स्रोत बताकर कोई भी दोबारा छाप सकता है। कोड MIT लाइसेंस के तहत।</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: #eee; margin-top: 64px; padding: 40px 0 24px; font-size: 16px; }
+  .site-footer a { color: #fff; }
+  .grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 32px; }
+  .about p { margin: 16px 0; color: #ccc; }
+  h2 { font-family: var(--sans); font-size: 15px; font-weight: 600; color: #aaa; margin-bottom: 10px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin-bottom: 6px; }
+  .legal { border-top: 1px solid #333; margin-top: 32px; padding-top: 16px; color: #aaa; font-size: 14px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+</style>

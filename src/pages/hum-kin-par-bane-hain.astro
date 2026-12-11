@@ -1,0 +1,14 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+const tools = [
+  { name: 'Astro', url: 'https://astro.build', what: 'वेबसाइट बनाने का ढांचा' },
+  { name: 'Pagefind', url: 'https://pagefind.app', what: 'खोज' },
+  { name: 'Mukta', url: 'https://fonts.google.com/specimen/Mukta', what: 'टेक्स्ट का फ़ॉन्ट' },
+  { name: 'Noto Serif Devanagari', url: 'https://fonts.google.com/noto/specimen/Noto+Serif+Devanagari', what: 'शीर्षक का फ़ॉन्ट' },
+  { name: 'Fontsource', url: 'https://fontsource.org', what: 'फ़ॉन्ट अपने सर्वर से चलाना' },
+  { name: 'Cloudflare Workers', url: 'https://workers.cloudflare.com', what: 'होस्टिंग' },
+];
+---
+<PageLayout title="हम किन पर बने हैं" intro="यह साइट इन ओपन-सोर्स प्रोजेक्ट्स और सेवाओं की मदद से बनी है। इनके बनाने वालों का धन्यवाद।">
+  <ul>{tools.map((t) => <li><a href={t.url}>{t.name}</a>: {t.what}</li>)}</ul>
+</PageLayout>

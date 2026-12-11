@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+import { CATEGORIES, SPECIAL_SECTIONS } from '../site';
+
+const path = Astro.url.pathname;
+const topics = Object.entries(CATEGORIES).map(([slug, label]) => ({ href: `/shreni/${slug}/`, label }));
+const nav = [...SPECIAL_SECTIONS, ...topics];
+---
+<header class="site-header">
+  <div class="strip">
+    <div class="container strip-inner">
+      <span>पाठकों के पैसे से चलने वाली स्वतंत्र पत्रकारिता</span>
+      <a href="/paise-ka-hisab/">पैसे का हिसाब</a>
+    </div>
+  </div>
+  <div class="container masthead">
+    <a href="/" class="home" aria-label="देश की आवाज़: मुख्य पृष्ठ"><Logo tagline /></a>
+    <div class="actions">
+      <a href="/khoj/" class="btn" aria-label="खोजें">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        <span class="hide-sm">खोजें</span>
+      </a>
+      <a href="/sadasyata/" class="btn btn-primary">सदस्य बनें</a>
+    </div>
+  </div>
+  <nav class="nav" aria-label="मुख्य मेनू">
+    <ul class="container">
+      {nav.map((item) => (
+        <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .strip { background: var(--ink); color: #fff; font-size: 14px; }
+  .strip-inner { display: flex; justify-content: space-between; gap: 12px; padding-top: 6px; padding-bottom: 6px; }
+  .strip a { color: #fff; font-weight: 600; }
+  .masthead { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap; }
+  .home { text-decoration: none; }
+  .actions { display: flex; gap: 10px; }
+  .nav { border-top: 1px solid var(--line); border-bottom: 3px solid var(--ink); }
+  .nav ul { list-style: none; display: flex; gap: 4px; overflow-x: auto; margin: 0 auto; padding-top: 4px; padding-bottom: 4px; scrollbar-width: thin; }
+  .nav a { display: block; padding: 8px 12px; white-space: nowrap; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 6px; }
+  .nav a:hover { background: var(--soft); color: var(--ink); }
+  .nav a[aria-current='page'] { color: var(--accent); }
+  .nav li:nth-child(4) { border-right: 1px solid var(--line); padding-right: 4px; }
+  @media (max-width: 600px) {
+    .hide-sm { display: none; }
+    .strip-inner span { font-size: 13px; }
+  }
+</style>

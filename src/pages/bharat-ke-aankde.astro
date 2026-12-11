@@ -1,0 +1,29 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import indices from '../data/indices.json';
+---
+<PageLayout title="भारत के आंकड़े" intro="दुनिया के बड़े सूचकांकों में भारत कहां है। हर आंकड़े के साथ: साल, स्रोत, यह क्या मापता है, और इस पर क्या आपत्तियां हैं।">
+  {indices.map((i) => (
+    <section class="index">
+      <h2>{i.name}</h2>
+      <p class="big">{i.rank}<span> / {i.of}</span></p>
+      <p class="muted">{i.year}{i.previous && ` · ${i.previous.year} में ${i.previous.rank}वां स्थान`}</p>
+      <dl>
+        <dt>कौन बनाता है</dt><dd><a href={i.source}>{i.by}</a></dd>
+        <dt>क्या मापता है</dt><dd>{i.measures}</dd>
+        <dt>आपत्तियां</dt><dd>{i.criticism}</dd>
+      </dl>
+    </section>
+  ))}
+  <p class="note">और सूचकांक जल्द: वैश्विक भुखमरी सूचकांक, मानव विकास सूचकांक, बेरोज़गारी दर और दूसरे। कोई आंकड़ा बिना स्रोत और साल के नहीं छपेगा।</p>
+</PageLayout>
+
+<style>
+  .index { border-top: 4px solid var(--accent); padding-top: 12px; margin-bottom: 32px; }
+  .big { font-family: var(--serif); font-weight: 800; font-size: 56px; line-height: 1.1; margin: 0; }
+  .big span { font-size: 26px; color: var(--muted); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 16px 0 0; }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+  @media (max-width: 600px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+</style>

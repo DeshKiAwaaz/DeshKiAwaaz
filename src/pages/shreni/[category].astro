@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../lib/articles';
+import { CATEGORIES, CATEGORY_SLUGS, type CategorySlug } from '../../site';
+
+export function getStaticPaths() {
+  return CATEGORY_SLUGS.map((category) => ({ params: { category } }));
+}
+
+const category = Astro.params.category as CategorySlug;
+const name = CATEGORIES[category];
+const articles = (await getArticles()).filter((a) => a.data.category === category);
+---
+<BaseLayout title={name} description={`${name}: देश की आवाज़ की सभी रिपोर्ट`}>
+  <div class="container">
+    <div class="section-head"><h1>{name}</h1></div>
+    {articles.length > 0 ? (
+      <div class="list">{articles.map((a) => <ArticleCard article={a} />)}</div>
+    ) : (
+      <p class="muted">इस विषय पर अभी कोई रिपोर्ट नहीं है। कोई सवाल हो तो <a href="/janta-ka-sawal/#bhejen">हमें भेजिए</a>।</p>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .list { display: flex; flex-direction: column; gap: 20px; max-width: 820px; }
+</style>

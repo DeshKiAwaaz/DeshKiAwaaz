@@ -1,0 +1,18 @@
+[
+  {
+    "id": "namuna-1",
+    "subject": "ज़िले के सरकारी स्कूलों में शिक्षकों के खाली पद",
+    "department": "[ज़िला शिक्षा कार्यालय]",
+    "filed": "2026-12-02",
+    "status": "intazaar",
+    "sample": true
+  },
+  {
+    "id": "namuna-2",
+    "subject": "सड़क निर्माण पर अब तक हुआ खर्च",
+    "department": "[लोक निर्माण विभाग]",
+    "filed": "2026-10-15",
+    "status": "appeal",
+    "sample": true
+  }
+]

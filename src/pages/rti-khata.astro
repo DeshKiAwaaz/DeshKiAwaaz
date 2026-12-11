@@ -1,0 +1,26 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { formatDate } from '../lib/articles';
+import rti from '../data/rti.json';
+---
+<PageLayout title="RTI खाता" intro="हमारी दायर की गई हर RTI: किस विभाग से क्या पूछा, जवाब आया या नहीं, और जवाब के दस्तावेज़।">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>विषय</th><th>विभाग</th><th>दायर</th><th>स्थिति</th></tr></thead>
+      <tbody>
+        {rti.map((r) => (
+          <tr>
+            <td>{r.subject} {r.sample && <span class="badge badge-sample">नमूना</span>}</td>
+            <td>{r.department}</td>
+            <td>{formatDate(new Date(r.filed))}</td>
+            <td><StatusBadge status={r.status as any} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h2>RTI क्या है</h2>
+  <p>सूचना का अधिकार कानून, 2005 के तहत कोई भी भारतीय नागरिक किसी सरकारी विभाग से जानकारी मांग सकता है। विभाग को आम तौर पर 30 दिन में जवाब देना होता है। जवाब न मिले या अधूरा हो, तो पहली अपील की जा सकती है।</p>
+  <p>RTI दायर करना सीखने के लिए हमारी गाइड जल्द आएगी।</p>
+</PageLayout>

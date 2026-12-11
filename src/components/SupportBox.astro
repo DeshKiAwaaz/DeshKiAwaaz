@@ -1,0 +1,19 @@
+---
+import { SITE } from '../site';
+---
+<aside class="support" aria-labelledby="support-title">
+  <h2 id="support-title">यह पत्रकारिता आपके भरोसे चलती है</h2>
+  <p>हम सरकारी या कॉरपोरेट विज्ञापन नहीं लेते। हर रुपये का हिसाब हर महीने सार्वजनिक होता है।</p>
+  <div class="row">
+    <a href="/sadasyata/" class="btn btn-primary">सदस्य बनें</a>
+    <span class="upi">UPI: {SITE.upiId || 'जल्द'}</span>
+    <a href="/paise-ka-hisab/">पैसे का हिसाब देखें</a>
+  </div>
+</aside>
+
+<style>
+  .support { background: var(--soft); border-top: 4px solid var(--accent); padding: 24px; border-radius: 0 0 8px 8px; margin: 40px 0; }
+  .support h2 { font-size: 24px; }
+  .row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .upi { font-weight: 600; }
+</style>

@@ -1,0 +1,31 @@
+---
+// Main logo (option C): red bar + stacked "देश की / आवाज़".
+interface Props { size?: 'large' | 'small'; tagline?: boolean; inverse?: boolean }
+const { size = 'large', tagline = false, inverse = false } = Astro.props;
+---
+<span class:list={['logo', size, { inverse }]}>
+  <span class="bar" aria-hidden="true"></span>
+  <span class="words">
+    <span class="top">देश की</span>
+    <span class="main">आवाज़</span>
+    {tagline && <span class="tagline">सवाल जनता के, सबूत के साथ</span>}
+  </span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: stretch; gap: 12px; color: var(--ink); }
+  .logo.inverse { color: #fff; }
+  .bar { width: 7px; background: var(--accent); border-radius: 2px; }
+  .words { display: flex; flex-direction: column; }
+  .top { font-family: var(--serif); font-weight: 600; font-size: 18px; line-height: 1.2; }
+  .main { font-family: var(--serif); font-weight: 800; font-size: 40px; line-height: 1.1; }
+  .tagline { font-size: 15px; color: var(--muted); padding-top: 4px; }
+  .inverse .tagline { color: #ccc; }
+  .small .bar { width: 5px; }
+  .small .top { font-size: 13px; }
+  .small .main { font-size: 26px; }
+  @media (max-width: 600px) {
+    .large .top { font-size: 15px; }
+    .large .main { font-size: 32px; }
+  }
+</style>

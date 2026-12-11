@@ -1,0 +1,18 @@
+---
+// Status of a people's question, promise or RTI.
+const LABELS = {
+  jawab: { text: 'जवाब मिला', cls: 'status-jawab' },
+  jaanch: { text: 'जांच जारी', cls: 'status-jaanch' },
+  nahin: { text: 'अब तक जवाब नहीं', cls: 'status-nahin' },
+  pura: { text: 'पूरा हुआ', cls: 'status-jawab' },
+  adhura: { text: 'अधूरा', cls: 'status-jaanch' },
+  'shuru-nahin': { text: 'शुरू नहीं हुआ', cls: 'status-nahin' },
+  'samay-paar': { text: 'समय सीमा पार', cls: 'status-nahin' },
+  intazaar: { text: 'जवाब का इंतज़ार', cls: 'status-jaanch' },
+  appeal: { text: 'अपील दायर', cls: 'status-jaanch' },
+} as const;
+export type Status = keyof typeof LABELS;
+interface Props { status: Status }
+const s = LABELS[Astro.props.status];
+---
+<span class:list={['badge', s.cls]}>{s.text}</span>

@@ -1,0 +1,34 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../site';
+const tiers = [
+  { name: 'समर्थक', price: '₹50', perks: 'सहयोगियों की सूची में आपका नाम (उपनाम भी चलेगा)' },
+  { name: 'साथी', price: '₹150', perks: 'ऊपर का सब, साथ में मासिक PDF अंक पहले, और संपादक के साथ हर महीने सदस्यों का सवाल-जवाब' },
+  { name: 'संरक्षक', price: '₹500', perks: 'ऊपर का सब, साथ में अगली जांच कौन सा जनता का सवाल होगा, इस पर वोट' },
+];
+---
+<PageLayout title="सदस्यता" intro="हमारी हर ख़बर सबके लिए मुफ़्त है। सदस्य पैसा इसलिए देते हैं ताकि यह पत्रकारिता चलती रहे, किसी ख़बर को खोलने के लिए नहीं।">
+  <div class="tiers">
+    {tiers.map((t) => (
+      <div class="tier">
+        <h2>{t.name}</h2>
+        <p class="price">{t.price}<span> / महीना</span></p>
+        <p>{t.perks}</p>
+      </div>
+    ))}
+  </div>
+  <h2>कैसे जुड़ें</h2>
+  <p><strong>UPI:</strong> {SITE.upiId || 'जल्द'}</p>
+  <p>एक बार का सहयोग भी उसी UPI पर भेजा जा सकता है। हर महीने का पूरा हिसाब <a href="/paise-ka-hisab/">पैसे का हिसाब</a> पर छपता है।</p>
+  <p class="note">हम अभी सिर्फ़ भारतीय सहयोग स्वीकार करते हैं।</p>
+</PageLayout>
+
+<style>
+  .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 24px 0; max-width: 960px; }
+  .tier { border: 2px solid var(--ink); border-radius: 8px; padding: 20px; }
+  .tier:last-child { border-color: var(--accent); }
+  .tier h2 { margin: 0 0 4px; font-size: 24px; }
+  .price { font-family: var(--serif); font-weight: 800; font-size: 34px; margin: 0 0 8px; }
+  .price span { font-size: 16px; color: var(--muted); font-family: var(--sans); font-weight: 400; }
+  @media (max-width: 800px) { .tiers { grid-template-columns: 1fr; } }
+</style>

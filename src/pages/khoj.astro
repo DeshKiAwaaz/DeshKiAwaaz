@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="खोजें" description="देश की आवाज़ की सभी रिपोर्ट में खोजें">
+  <div class="container page">
+    <h1>खोजें</h1>
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <div id="search"></div>
+    <noscript><p>खोज के लिए JavaScript चालू करें।</p></noscript>
+  </div>
+</BaseLayout>
+
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!window.PagefindUI) return;
+    new window.PagefindUI({
+      element: '#search',
+      showSubResults: true,
+      translations: {
+        placeholder: 'क्या खोजना है?',
+        zero_results: '"[SEARCH_TERM]" के लिए कुछ नहीं मिला',
+        many_results: '"[SEARCH_TERM]" के लिए [COUNT] नतीजे',
+        one_result: '"[SEARCH_TERM]" के लिए [COUNT] नतीजा',
+        load_more: 'और नतीजे',
+        clear_search: 'साफ़ करें',
+      },
+    });
+  });
+</script>
+
+<style>
+  .page { padding-top: 40px; max-width: 820px; }
+  #search { --pagefind-ui-font: var(--sans); --pagefind-ui-primary: var(--accent); --pagefind-ui-border: var(--line); }
+</style>
