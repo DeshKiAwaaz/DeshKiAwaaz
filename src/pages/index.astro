@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import SupportBox from '../components/SupportBox.astro';
+import { getArticles } from '../lib/articles';
+import { SITE } from '../site';
+import questions from '../data/questions.json';
+import promises from '../data/promises.json';
+import indices from '../data/indices.json';
+
+const articles = await getArticles();
+const lead = articles.find((a) => a.data.featured) ?? articles[0];
+const rest = articles.filter((a) => a !== lead);
+const citizen = articles.filter((a) => a.data.authorType === 'citizen').slice(0, 3);
+---
+<BaseLayout>
+  <div class="container">
+    <section class="top" aria-label="मुख्य ख़बरें">
+      <div class="lead">{lead && <ArticleCard article={lead} size="lead" />}</div>
+      <div class="latest">
+        <h2 class="latest-title">ताज़ा</h2>
+        {rest.slice(0, 5).map((a) => <ArticleCard article={a} size="compact" />)}
+      </div>
+    </section>
+
+    <section class="ask">
+      <div>
+        <h2>आपका सवाल, हमारी जांच</h2>
+        <p>टूटी सड़क, अटकी योजना की किस्त, बिना शिक्षक का स्कूल? अपना सवाल भेजिए। हम मौके पर जाकर, RTI से या सरकारी आंकड़ों से जांच करेंगे।</p>
+      </div>
+      <a href="/janta-ka-sawal/#bhejen" class="btn btn-primary">अपना सवाल भेजें</a>
+    </section>
+
+    <section aria-labelledby="sawal-title">
+      <div class="section-head">
+        <h2 id="sawal-title">जनता का सवाल</h2>
+        <a href="/janta-ka-sawal/">सभी सवाल देखें</a>
+      </div>
+      <ul class="tracker">
+        {questions.map((q) => (
+          <li>
+            <div class="tracker-top">
+              <StatusBadge status={q.status as any} />
+              {q.sample && <span class="badge badge-sample">नमूना</span>}
+              <span class="muted small">{q.place}</span>
+            </div>
+            <p class="tracker-q">{q.question}</p>
+            <p class="muted small">{q.update}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="vada-title">
+      <div class="section-head">
+        <h2 id="vada-title">वादा मीटर</h2>
+        <a href="/vada-meter/">सभी वादे देखें</a>
+      </div>
+      <p class="muted">हर पार्टी, एक ही पैमाना: क्या वादा हुआ, किसने किया, और आज उसकी हालत क्या है।</p>
+      <ul class="tracker">
+        {promises.map((p) => (
+          <li>
+            <div class="tracker-top">
+              <StatusBadge status={p.status as any} />
+              {p.sample && <span class="badge badge-sample">नमूना</span>}
+            </div>
+            <p class="tracker-q">{p.promise}</p>
+            <p class="muted small">{p.by} · {p.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="aankde-title">
+      <div class="section-head">
+        <h2 id="aankde-title">भारत के आंकड़े</h2>
+        <a href="/bharat-ke-aankde/">सभी आंकड़े और उनके स्रोत</a>
+      </div>
+      <div class="stats">
+        {indices.map((i) => (
+          <div class="stat">
+            <p class="stat-num">{i.rank}<span>/{i.of}</span></p>
+            <p class="stat-name">{i.name} {i.year}</p>
+            <p class="muted small">{i.previous && `${i.previous.year} में ${i.previous.rank}वां स्थान · `}स्रोत: <a href={i.source}>{i.by}</a></p>
+          </div>
+        ))}
+        <div class="stat stat-more">
+          <p class="muted">भुखमरी, मानव विकास, बेरोज़गारी और दूसरे सूचकांक जल्द। हर आंकड़ा साल और स्रोत के साथ।</p>
+        </div>
+      </div>
+    </section>
+
+    {citizen.length > 0 && (
+      <section aria-labelledby="nagrik-title">
+        <div class="section-head">
+          <h2 id="nagrik-title">नागरिक रिपोर्ट</h2>
+          <a href="/apni-report/">अपनी रिपोर्ट भेजें</a>
+        </div>
+        <div class="grid3">{citizen.map((a) => <ArticleCard article={a} />)}</div>
+      </section>
+    )}
+
+    <section class="channels" aria-labelledby="sidhi-title">
+      <h2 id="sidhi-title">सीधी बात: हर ख़बर, पांच बिंदुओं में</h2>
+      <p>हर रिपोर्ट का छोटा रूप WhatsApp और Telegram पर, पूरी रिपोर्ट और सबूत के लिंक के साथ।</p>
+      <div class="row">
+        {SITE.whatsappChannel ? <a class="btn" href={SITE.whatsappChannel}>WhatsApp चैनल</a> : <span class="btn" aria-disabled="true">WhatsApp चैनल: जल्द</span>}
+        {SITE.telegramChannel ? <a class="btn" href={SITE.telegramChannel}>Telegram चैनल</a> : <span class="btn" aria-disabled="true">Telegram चैनल: जल्द</span>}
+        <a class="btn" href="/rss.xml">RSS</a>
+      </div>
+    </section>
+
+    <SupportBox />
+  </div>
+</BaseLayout>
+
+<style>
+  .top { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; padding-top: 32px; }
+  .latest { border-left: 1px solid var(--line); padding-left: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .latest-title { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--accent); margin: 0; }
+  .ask { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    background: var(--ink); color: #fff; border-radius: 8px; padding: 28px; margin-top: 40px; }
+  .ask h2 { color: #fff; }
+  .ask p { margin: 0; color: #ddd; max-width: 640px; }
+  .tracker { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .tracker li { border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .tracker-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .tracker-q { font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.45; margin-bottom: 6px; }
+  .tracker .small { margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .stat { border-top: 4px solid var(--accent); background: var(--soft); padding: 16px 18px; }
+  .stat p { margin: 0 0 4px; }
+  .stat-num { font-family: var(--serif); font-weight: 800; font-size: 44px; line-height: 1.1; }
+  .stat-num span { font-size: 22px; color: var(--muted); }
+  .stat-name { font-weight: 600; }
+  .stat-more { border-top-color: var(--line); display: flex; align-items: center; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .channels { margin-top: 48px; border: 2px solid var(--ink); border-radius: 8px; padding: 24px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  [aria-disabled='true'] { opacity: 0.6; cursor: default; }
+  @media (max-width: 900px) {
+    .top, .tracker, .stats, .grid3 { grid-template-columns: 1fr; }
+    .latest { border-left: none; padding-left: 0; border-top: 3px solid var(--ink); padding-top: 12px; }
+  }
+</style>

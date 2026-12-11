@@ -1,0 +1,32 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import promises from '../data/promises.json';
+---
+<PageLayout title="वादा मीटर" intro="सार्वजनिक वादों का हिसाब: क्या वादा हुआ, किसने किया, कब तक पूरा होना था, और आज उसकी हालत क्या है। हर पार्टी, एक ही पैमाना।">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>वादा</th><th>किसने किया</th><th>कब</th><th>समय सीमा</th><th>स्थिति</th><th>टिप्पणी</th></tr></thead>
+      <tbody>
+        {promises.map((p) => (
+          <tr>
+            <td>{p.promise} {p.sample && <span class="badge badge-sample">नमूना</span>}</td>
+            <td>{p.by}</td>
+            <td>{p.made}</td>
+            <td>{p.deadline}</td>
+            <td><StatusBadge status={p.status as any} /></td>
+            <td>{p.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h2>स्थिति कैसे तय होती है</h2>
+  <ul>
+    <li><strong>पूरा हुआ:</strong> सरकारी दस्तावेज़ और मौके पर जांच, दोनों से पुष्टि।</li>
+    <li><strong>अधूरा:</strong> काम शुरू हुआ, लेकिन वादे के मुताबिक़ पूरा नहीं।</li>
+    <li><strong>शुरू नहीं हुआ:</strong> काम शुरू होने का कोई सबूत नहीं।</li>
+    <li><strong>समय सीमा पार:</strong> तय समय बीत गया और वादा पूरा नहीं हुआ।</li>
+  </ul>
+  <p>किसी वादे की स्थिति पर आपत्ति हो तो सबूत के साथ <a href="/sudhar/">हमें बताएं</a>।</p>
+</PageLayout>

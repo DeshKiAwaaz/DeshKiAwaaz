@@ -1,0 +1,24 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../site';
+const g = SITE.grievanceOfficer;
+---
+<PageLayout title="शिकायत अधिकारी" intro="सूचना प्रौद्योगिकी नियम, 2021 के तहत हमारी सामग्री से जुड़ी शिकायतों के लिए।">
+  <dl>
+    <dt>नाम</dt><dd>{g.name || 'जल्द'}</dd>
+    <dt>ईमेल</dt><dd>{g.email ? <a href={`mailto:${g.email}`}>{g.email}</a> : 'जल्द'}</dd>
+  </dl>
+  <h2>शिकायत कैसे करें</h2>
+  <p>ईमेल में लेख का लिंक, आपकी शिकायत, और आपका संपर्क भेजें।</p>
+  <h2>आगे क्या होता है</h2>
+  <ul>
+    <li>24 घंटे के भीतर शिकायत मिलने की पुष्टि।</li>
+    <li>15 दिन के भीतर फ़ैसला और जवाब।</li>
+  </ul>
+</PageLayout>
+
+<style>
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+</style>

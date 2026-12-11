@@ -1,0 +1,22 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../site';
+import corrections from '../data/corrections.json';
+type Correction = { date: string; article: string; url: string; what: string };
+const list = corrections as Correction[];
+---
+<PageLayout title="सुधार" intro="हमसे गलती हो तो हम उसे खुलकर मानते और सुधारते हैं। हर सुधार यहां दर्ज होता है।">
+  {list.length === 0 ? (
+    <p class="muted">अभी तक कोई सुधार दर्ज नहीं है।</p>
+  ) : (
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>तारीख़</th><th>लेख</th><th>क्या सुधारा</th></tr></thead>
+        <tbody>{list.map((c) => <tr><td>{c.date}</td><td><a href={c.url}>{c.article}</a></td><td>{c.what}</td></tr>)}</tbody>
+      </table>
+    </div>
+  )}
+  <h2>गलती की जानकारी दें</h2>
+  <p>लेख का लिंक, गलती क्या है, और सही जानकारी का स्रोत भेजें।</p>
+  <p><strong>ईमेल:</strong> {SITE.contactEmail ? <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> : 'जल्द'}</p>
+</PageLayout>

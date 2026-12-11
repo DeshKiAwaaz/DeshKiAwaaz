@@ -1,0 +1,37 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { formatDate } from '../lib/articles';
+import { SITE } from '../site';
+import questions from '../data/questions.json';
+---
+<PageLayout title="जनता का सवाल" intro="आपके सवाल, हमारी जांच। हर सवाल की स्थिति यहां सार्वजनिक रहती है, जब तक जवाब न मिल जाए।">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>सवाल</th><th>जगह</th><th>पूछा गया</th><th>स्थिति</th><th>अब तक</th></tr></thead>
+      <tbody>
+        {questions.map((q) => (
+          <tr>
+            <td>{q.question} {q.sample && <span class="badge badge-sample">नमूना</span>}</td>
+            <td>{q.place}</td>
+            <td>{formatDate(new Date(q.asked))}</td>
+            <td><StatusBadge status={q.status as any} /></td>
+            <td>{q.update}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="bhejen">अपना सवाल भेजें</h2>
+  <p>ऐसी समस्या बताइए जो किसी सरकारी विभाग, योजना या जनप्रतिनिधि से जुड़ी हो। साथ में बताइए:</p>
+  <ul>
+    <li>समस्या क्या है, और कब से है</li>
+    <li>जगह: गाँव या मोहल्ला, ज़िला, राज्य</li>
+    <li>आपके पास कोई सबूत हो: तस्वीर, दस्तावेज़, शिकायत की रसीद</li>
+  </ul>
+  <p>
+    <strong>ईमेल:</strong> {SITE.contactEmail ? <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> : 'जल्द'}
+  </p>
+  <p class="note">आपका नाम तभी छपेगा जब आप चाहेंगे। संवेदनशील मामलों के लिए जल्द ही Tor के ज़रिए सुरक्षित तरीका शुरू होगा। ज़्यादा जानकारी: <a href="/apni-report/">अपनी रिपोर्ट भेजें</a>।</p>
+</PageLayout>

@@ -1,0 +1,15 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../site';
+---
+<PageLayout title="मिरर सूची" intro="अगर यह साइट न खुले, तो इन जगहों से भी हमारी ख़बरें पढ़ी जा सकती हैं।">
+  <ul>
+    <li><strong>मुख्य साइट:</strong> <a href="https://deshkiawaaz.varadmodhekar.workers.dev">deshkiawaaz.varadmodhekar.workers.dev</a></li>
+    <li><strong>Tor (.onion):</strong> {SITE.onionAddress ? <code>{SITE.onionAddress}</code> : 'जल्द'}</li>
+    <li><strong>RSS फ़ीड:</strong> <a href="/rss.xml">rss.xml</a></li>
+    <li><strong>सोर्स कोड और सभी लेख:</strong> <a href={SITE.repo}>GitHub</a></li>
+  </ul>
+  <h2>ख़ुद मिरर चलाएं</h2>
+  <p>हमारे सभी लेख CC BY 4.0 के तहत हैं और कोड खुला है, इसलिए कोई भी इस साइट की कॉपी चला सकता है। मिरर चलाने की आसान गाइड जल्द आएगी।</p>
+  <p class="note">ध्यान दें: मिरर चलाने वाले अपनी क़ानूनी ज़िम्मेदारी ख़ुद उठाते हैं।</p>
+</PageLayout>

@@ -1,0 +1,18 @@
+---
+// Simple text page: a heading, an optional intro line, then the content.
+import BaseLayout from './BaseLayout.astro';
+interface Props { title: string; intro?: string; description?: string }
+const { title, intro, description } = Astro.props;
+---
+<BaseLayout title={title} description={description ?? intro}>
+  <div class="container page">
+    <h1>{title}</h1>
+    {intro && <p class="intro">{intro}</p>}
+    <div class="prose"><slot /></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { padding-top: 40px; }
+  .intro { font-size: 21px; color: var(--muted); max-width: 720px; }
+</style>

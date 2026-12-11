@@ -1,0 +1,31 @@
+---
+import { CATEGORIES } from '../site';
+import { articleUrl, formatDate, type Article } from '../lib/articles';
+interface Props { article: Article; size?: 'lead' | 'normal' | 'compact' }
+const { article, size = 'normal' } = Astro.props;
+const d = article.data;
+const Heading = size === 'lead' ? 'h2' : 'h3';
+---
+<article class:list={['card', size]}>
+  <div class="meta-top">
+    <a class="kicker" href={`/shreni/${d.category}/`}>{CATEGORIES[d.category]}</a>
+    {d.authorType === 'citizen' && <span class="badge badge-citizen">नागरिक रिपोर्ट</span>}
+    {d.sample && <span class="badge badge-sample">नमूना</span>}
+  </div>
+  <Heading class="title"><a href={articleUrl(article)}>{d.title}</a></Heading>
+  {size !== 'compact' && <p class="desc">{d.description}</p>}
+  <p class="byline">{d.author} · <time datetime={d.published.toISOString()}>{formatDate(d.published)}</time></p>
+</article>
+
+<style>
+  .card { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .meta-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .title { margin: 0 0 8px; }
+  .title a { text-decoration: none; }
+  .title a:hover { text-decoration: underline; }
+  .lead .title { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; }
+  .compact .title { font-size: 18px; }
+  .desc { color: #333; margin-bottom: 8px; }
+  .lead .desc { font-size: 20px; }
+  .byline { font-size: 15px; color: var(--muted); margin: 0; }
+</style>
