@@ -41,10 +41,11 @@ const jsonLd = {
   author: { '@type': d.authorType === 'staff' && d.author === 'संपादकीय टीम' ? 'Organization' : 'Person', name: d.author },
   publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', Astro.site).toString() } },
   mainEntityOfPage: url,
+  image: new URL(`/og/${article.id}.png`, Astro.site).toString(),
   isAccessibleForFree: true,
 };
 ---
-<BaseLayout title={d.title} description={d.description} type="article" jsonLd={jsonLd}>
+<BaseLayout title={d.title} description={d.description} type="article" jsonLd={jsonLd} ogImage={`/og/${article.id}.png`}>
   <article class="container article">
     <header class="head">
       <div class="meta-top">

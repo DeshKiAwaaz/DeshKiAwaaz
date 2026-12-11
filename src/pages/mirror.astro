@@ -5,7 +5,7 @@ import { SITE } from '../site';
 <PageLayout title="मिरर सूची" intro="अगर यह साइट न खुले, तो इन जगहों से भी हमारी ख़बरें पढ़ी जा सकती हैं।">
   <ul>
     <li><strong>मुख्य साइट:</strong> <a href="https://deshkiawaaz.varadmodhekar.workers.dev">deshkiawaaz.varadmodhekar.workers.dev</a></li>
-    <li><strong>Tor (.onion):</strong> {SITE.onionAddress ? <code>{SITE.onionAddress}</code> : 'जल्द'}</li>
+    <li><strong>Tor (.onion):</strong> {SITE.onionAddress ? <><code>{SITE.onionAddress}</code> (Tor Browser में खोलें)</> : 'जल्द'}</li>
     <li><strong>RSS फ़ीड:</strong> <a href="/rss.xml">rss.xml</a></li>
     <li><strong>सोर्स कोड और सभी लेख:</strong> <a href={SITE.repo}>GitHub</a></li>
   </ul>
