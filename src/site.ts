@@ -14,7 +14,7 @@ export const SITE = {
   telegramChannel: '',
   onionAddress: 'http://paodkzv75s3rmd4lyxipxftddypxl23e7xgczpkzzemtsfnfwzoeq2ad.onion',
   // Separate onion address for anonymous submissions (GlobaLeaks), once it is running.
-  submissionOnion: '',
+  submissionOnion: 'http://2wbih5vlomutawnfmqc4qrqdpobhhbfku7tdzndnmtnfjfoylzscr5yd.onion',
   grievanceOfficer: { name: '', email: '' },
 } as const;
 

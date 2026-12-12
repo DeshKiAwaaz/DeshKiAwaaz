@@ -20,7 +20,19 @@ import { SITE } from '../site';
   </ul>
 
   <h2>कैसे भेजें</h2>
-  <p><strong>Tor के ज़रिए सुरक्षित तरीका:</strong> {SITE.submissionOnion ? <code>{SITE.submissionOnion}</code> : 'जल्द शुरू होगा'}</p>
+  <p><strong>सबसे सुरक्षित तरीका, Tor के ज़रिए:</strong></p>
+  {SITE.submissionOnion ? (
+    <ol>
+      <li><a href="https://www.torproject.org/download/">Tor Browser</a> डाउनलोड करें।</li>
+      <li>Tor Browser में यह पता खोलें: <code class="onion">{SITE.submissionOnion}</code></li>
+      <li>"Submit a report" पर क्लिक करें और रिपोर्ट भरें। दस्तावेज़ और तस्वीरें भी जोड़ सकते हैं।</li>
+      <li>आख़िर में मिलने वाला <strong>रसीद कोड</strong> संभालकर रखें। इसी से आप बाद में संपादक के सवालों का जवाब दे सकेंगे।</li>
+    </ol>
+  ) : <p>जल्द शुरू होगा</p>}
   <p><strong>ईमेल:</strong> {SITE.contactEmail ? <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> : 'जल्द'}</p>
-  <p class="note">संवेदनशील दस्तावेज़ Tor वाला तरीका शुरू होने तक न भेजें।</p>
+  <p class="note">संवेदनशील दस्तावेज़ सिर्फ़ Tor वाले तरीके से भेजें, ईमेल से नहीं। हम आपका IP पता या पहचान दर्ज नहीं करते।</p>
 </PageLayout>
+
+<style>
+  .onion { word-break: break-all; }
+</style>
