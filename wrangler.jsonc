@@ -8,6 +8,11 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  // The site's own domain. Cloudflare creates the DNS records on deploy.
+  "routes": [
+    { "pattern": "deshkiawaaz.org", "custom_domain": true },
+    { "pattern": "www.deshkiawaaz.org", "custom_domain": true }
+  ],
   "workers_dev": true,
   "observability": { "enabled": false }
 }

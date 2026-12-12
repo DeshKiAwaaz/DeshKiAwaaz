@@ -8,14 +8,14 @@ export const SITE = {
     'देश की आवाज़: एक स्वतंत्र हिंदी समाचार मंच। जनता के सवाल, सरकारी वादों की जांच, RTI और हर दावे के साथ सबूत।',
   repo: 'https://github.com/DeshKiAwaaz/DeshKiAwaaz',
   // Contact and money details: fill these in.
-  contactEmail: '',
+  contactEmail: 'contact@deshkiawaaz.org',
   upiId: '',
   whatsappChannel: '',
   telegramChannel: '',
   onionAddress: 'http://paodkzv75s3rmd4lyxipxftddypxl23e7xgczpkzzemtsfnfwzoeq2ad.onion',
   // Separate onion address for anonymous submissions (GlobaLeaks), once it is running.
   submissionOnion: 'http://2wbih5vlomutawnfmqc4qrqdpobhhbfku7tdzndnmtnfjfoylzscr5yd.onion',
-  grievanceOfficer: { name: '', email: '' },
+  grievanceOfficer: { name: 'Varad Modhekar', email: 'grievance@deshkiawaaz.org' },
 } as const;
 
 export const CATEGORIES = {

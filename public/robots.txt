@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://deshkiawaaz.varadmodhekar.workers.dev/sitemap-index.xml
+Sitemap: https://deshkiawaaz.org/sitemap-index.xml
