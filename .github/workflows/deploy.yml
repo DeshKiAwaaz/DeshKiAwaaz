@@ -30,4 +30,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # The action's default wrangler (v3) cannot deploy a static-assets-only Worker.
+          wranglerVersion: "4"
           command: deploy
