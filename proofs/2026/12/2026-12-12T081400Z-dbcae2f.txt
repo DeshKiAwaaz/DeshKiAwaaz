@@ -1,0 +1,12 @@
+देश की आवाज़: content fingerprints
+commit: dbcae2f4b83c64f486856af926dbff82d55cafff
+time (UTC): 2026-12-12T081400Z
+
+bb02870520ad9a8e8502cfb8eae294924803f2705ed71d116a3aead20b8afb20  src/content/articles/hum-kyon-shuru-kar-rahe-hain.md
+446b1dff31214ae07834160ee675780cc159e02a6215c4104b084cdd50c3b85a  src/content/articles/namuna-nagrik-report-school.md
+106f722962afff7db958deaf343c18dfe387d7381a5ed7e43fbd3ad1bc5a8ff9  src/content/articles/press-freedom-index-2026-bharat.md
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  src/data/corrections.json
+46843863b5f494c74d50f48b865c1755dbea87322e4c0d9b39788b814b6921ed  src/data/indices.json
+9ff3f2d63d2ae19c97f59dc0800e9c585f8e19b8b7a9b57d34c2f2e1d7b14a8b  src/data/promises.json
+f1b7fb530d861c71fe026a2b3b1ccca8655d19680194494bf1553a6c706d38bf  src/data/questions.json
+e8efe29c6341335637c263a7eade9fcf4e6481af00e714ac3584a1dce642bf6a  src/data/rti.json
