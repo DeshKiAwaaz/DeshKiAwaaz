@@ -13,6 +13,8 @@
     { "pattern": "deshkiawaaz.org", "custom_domain": true },
     { "pattern": "www.deshkiawaaz.org", "custom_domain": true }
   ],
-  "workers_dev": true,
+  // Off: the old *.workers.dev address showed a personal name. deshkiawaaz.org is the only address.
+  "workers_dev": false,
+  "preview_urls": false,
   "observability": { "enabled": false }
 }
