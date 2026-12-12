@@ -8,12 +8,14 @@ on:
 permissions:
   contents: read
 
+# Never run two deploys at once; a newer push waits for the older one.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,9 +25,33 @@ jobs:
       - run: npm ci
       # Every pull request is built, so a broken change is caught before merging.
       - run: npm run build
-      # Only pushes to main go live, and only once the Cloudflare secrets are set.
+      - if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 7
+
+  publish:
+    # Only pushes to main go live.
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to update the `site` and `proofs` branches
+    env:
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+
       - name: Deploy to Cloudflare
-        if: github.event_name == 'push' && env.CLOUDFLARE_API_TOKEN != ''
+        if: env.HAS_CF == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -33,3 +59,21 @@ jobs:
           # The action's default wrangler (v3) cannot deploy a static-assets-only Worker.
           wranglerVersion: "4"
           command: deploy
+
+      # The built site goes to the `site` branch as a single commit. The Tor mirror
+      # and the GitHub Pages backup both copy it from there.
+      - name: Publish the built site to the `site` branch
+        run: scripts/publish-site-branch.sh dist
+
+      # A timestamped fingerprint of every article, so anyone can later prove
+      # what we published and when, even if this site or repo is changed.
+      - name: Timestamp the content (OpenTimestamps)
+        continue-on-error: true
+        run: |
+          pip install --quiet opentimestamps-client
+          scripts/timestamp-content.sh
+
+      # Saves new and changed articles to the Internet Archive.
+      - name: Save to archive.org
+        continue-on-error: true
+        run: scripts/archive-articles.sh "${{ github.event.before }}"

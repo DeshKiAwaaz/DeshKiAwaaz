@@ -8,7 +8,8 @@ Its public IP is deliberately not written down here.
 
 | Service | What it does | Listens on |
 |---|---|---|
-| `nginx` | Serves the built site (`/var/www/deshkiawaaz`) | `127.0.0.1:8090` only |
+| `nginx` | Serves the built site (`/var/www/mirror/current`) | `127.0.0.1:8090` only |
+| `update-mirror.timer` | Every 15 minutes, downloads a new build from the repo's `site` branch if there is one (runs as user `mirrorsync`, keeps the last 3 builds) | n/a |
 | `tor-mirror` | Onion address for the website mirror | no public port |
 | `globaleaks` | Anonymous submissions; runs its own Tor and onion address | `127.0.0.1` only (`/etc/default/globaleaks`: `LISTENING_IP=127.0.0.1`) |
 | `egress-cap.timer` | Every 10 minutes, stops `tor-mirror` once 750 MB has been sent this month (the free tier includes 1 GB), and starts it again next month | n/a |
@@ -28,15 +29,15 @@ folder means losing the address, so keep an offline backup of it.
 
 ## Updating the mirror
 
-```bash
-npm run build
-tar -C dist -czf - . | ssh <server> 'find /var/www/deshkiawaaz -mindepth 1 -delete && tar -C /var/www/deshkiawaaz -xzf -'
-```
+Automatic: merging to `main` publishes the build to the `site` branch, and the server
+picks it up within 15 minutes. The server needs no GitHub login, and GitHub has no key
+to the server. To update right away: `sudo systemctl start update-mirror`.
 
 ## Checks
 
 ```bash
-systemctl is-active nginx tor-mirror globaleaks egress-cap.timer
+systemctl is-active nginx tor-mirror globaleaks egress-cap.timer update-mirror.timer
+journalctl -u update-mirror -n 5 # mirror updates
 vnstat -i ens4 -m              # traffic this month
 journalctl -t egress-cap -n 5  # cap decisions
 ```
