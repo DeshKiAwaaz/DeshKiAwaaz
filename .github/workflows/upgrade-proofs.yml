@@ -1,0 +1,31 @@
+name: Complete timestamp proofs
+
+# A new OpenTimestamps proof is "pending" until Bitcoin confirms it (a few hours).
+# This adds the Bitcoin confirmation to each proof, so it can be checked without
+# relying on the timestamp servers.
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays, 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: proofs
+      - run: pip install --quiet opentimestamps-client
+      - name: Upgrade pending proofs
+        run: |
+          find proofs -name '*.ots' -print0 | xargs -0 -r -n1 ots upgrade || true
+          find proofs -name '*.ots.bak' -delete
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -q -m "Add Bitcoin confirmations to proofs"; git push -q; }
