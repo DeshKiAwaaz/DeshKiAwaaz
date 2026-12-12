@@ -3,6 +3,8 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Onion-Location: http://paodkzv75s3rmd4lyxipxftddypxl23e7xgczpkzzemtsfnfwzoeq2ad.onion/
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
